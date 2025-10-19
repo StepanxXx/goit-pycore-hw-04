@@ -15,6 +15,16 @@ def change_contact(args, contacts):
     contacts[name] = phone
     return "Contact updated."
 
+def chenge_or_ignore_phone(contacts, args, msg):
+    while True:
+        user_input = input(msg)
+        cmd = parse_input(user_input)
+        if cmd[0] == "yes":
+            print(change_contact(args, contacts))
+            break
+        elif cmd[0] == "no": break
+        else: print("Invalid command.")
+
 def show_phone(args, contacts):
     name = args[0]
     if name in contacts:
@@ -46,14 +56,7 @@ def main():
             if result == "Contact added.":
                 print(result)
             else:
-                while True:
-                    user_input = input(result)
-                    cmd = parse_input(user_input)
-                    if cmd[0] == "yes":
-                        print(change_contact(args, contacts))
-                        break
-                    elif cmd[0] == "no": break
-                    else: print("Invalid command.")
+                chenge_or_ignore_phone(contacts, args, result)
         
         elif command == "change":
             print(change_contact(args, contacts))
@@ -67,6 +70,7 @@ def main():
         
         else:
             print("Invalid command.")
+
 
 if __name__ == "__main__":
     main()
